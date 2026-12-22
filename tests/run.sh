@@ -5,3 +5,4 @@ java -ea -cp "out/test:$CP" local.pin.Logic
 java -ea -cp "out/test:$CP" local.pin.Resume
 python tests/dom.py
 python tests/sql.py
+python tests/saved_dom.py

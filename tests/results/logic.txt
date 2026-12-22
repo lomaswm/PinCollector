@@ -2,3 +2,4 @@ PASS URL, filename, image choice, synthetic pagination, repeated cursor, redirec
 PASS simulated pause, 206 resume, ETag mismatch, 200 restart, short body and rate limit
 PASS synthetic DOM: board, pin IDs, srcset, recommendations, password, foreign origin
 PASS SQLite: duplicate inputs, board selection, individual exclusion, incremental skip, retry, cancellation and different destinations
+PASS synthetic saved views without boards, unorganized scope, mixed modules, embedded scroll and login guard

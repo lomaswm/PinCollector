@@ -76,6 +76,14 @@ public class OutputTest {
     }
   }
 
+  @org.junit.After
+  public void closeTestStore() {
+    if (Store.db != null) {
+      Store.db.close();
+      Store.db = null;
+    }
+  }
+
   @Test
   public void publishesOnlyVerifiedBytes() throws Exception {
     Context c = RuntimeEnvironment.getApplication();

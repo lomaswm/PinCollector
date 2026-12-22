@@ -1,3 +1,16 @@
+# Pin Collector 0.2.0-alpha 验收记录
+
+本版重点为网页个人收藏和未整理栏目。Gradle 构建、3 项 Robolectric 测试和本地逻辑测试均已通过。已检查 Android 原包资源中的 unorganized_ideas、profile_saved_tab、unorganized_ideas_module 及中文「未整理的点子」「所有 Pin 图」。网页识别规则由本项目独立实现，页面结构可能随网站调整。
+
+| 场景 | 测试方式 |
+|---|---|
+| 没有画板的个人主页、已保存与所有 Pin 视图 | 本地构造的 Chromium 页面，验证直接识别 Pin、无画板链接也能读取 |
+| 混合页面与未整理栏目 | 简体、繁体及英文标题、标题空格、同级栏目边界、画板封面过滤、推荐区截断、独立滚动区及登录拦截 |
+| 本地收藏入队 | Robolectric API 35 空画板起步，按 Pin ID 去重，自动切换预览，仅勾选本轮读取的项目，分别验证「个人收藏」与「未整理」目录、重复下载跳过和账号分组 |
+| 原有逻辑回归 | 画板选择、SQLite、分页、断点与传输错误、替身存储提供方测试 |
+
+第一次网页测试暴露标题空格问题，修正后复测。最初两次 Robolectric 测试因不同用例共享静态数据库产生顺序依赖，现每个用例结束后关闭测试数据库。详细结果见 tests/results。版本码 2，签名与 0.1 一致，使用 SDK 脚本生成发布 APK，校验值见 [SHA256SUMS](releases/v0.2.0-alpha/SHA256SUMS)。本轮模拟器进程已终止，未完成实机覆盖安装、真实 Pinterest 登录、完整历史及系统相册端到端验证。下列 0.1 结果仅作历史记录。
+
 # Pin Collector 0.1 验收记录
 
 测试日期为 2026 年 12 月 22 日。交付件为独立签名测试包，大小 49696 字节，使用 Android SDK 直接构建。应用标识 local.pin.collector，minSdk 29，targetSdk 35。启动入口 local.pin.Main。未请求存储全盘权限、无障碍或 Root。

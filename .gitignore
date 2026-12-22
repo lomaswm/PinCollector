@@ -19,3 +19,4 @@ keystore.properties
 *.db*
 *.log
 __pycache__/
+!releases/v0.2.0-alpha/PinCollector.apk

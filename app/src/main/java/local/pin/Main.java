@@ -48,7 +48,7 @@ public class Main extends Activity {
     }
     ArrayList<String[]> paths = rows("SELECT id,id,'' FROM board WHERE sel=1 AND id LIKE '/%'");
     if (paths.isEmpty()) {
-      toast("请先勾选网页画板");
+      toast("本地分组请在「连接」页点「无画板」重新读取");
       return;
     }
     new AlertDialog.Builder(this)
@@ -256,6 +256,7 @@ public class Main extends Activity {
     if (isDestroyed()) return;
     if (i != 0) resetBatch();
     if (i != page) offset = 0;
+    activeSaves = null;
     page = i;
     scan = false;
     epoch++;
@@ -299,8 +300,7 @@ public class Main extends Activity {
       TextView intro = label("让收藏回到相册", 25);
       intro.setTypeface(Typeface.DEFAULT_BOLD);
       l.addView(intro);
-      l.addView(
-          label("在 Pinterest 网页内登录，进入个人主页的「已保存」。读取画板列表后，打开画板或分区，点「收集本页」。请核对预览，只保存有权下载的图片。", 16));
+      l.addView(label("登录后进入个人主页的「已保存」。没有画板也能下载，打开「所有 Pin 图」或「未整理的点子」，点「无画板」。有画板可点「读取画板」。", 16));
       actions(l, "打开 Pinterest 网页", (Runnable) () -> browser("https://www.pinterest.com/"));
       l.addView(label("也可从原版客户端复制完整的 www.pinterest.com 画板链接。短链接请先在浏览器展开。", 14));
       actions(l, "输入网页链接", (Runnable) this::urlDialog);
@@ -322,6 +322,8 @@ public class Main extends Activity {
     }
     actions(
         body,
+        "无画板",
+        (Runnable) this::profileMenu,
         "收集本页",
         (Runnable) () -> collect(false),
         "读取画板",
@@ -332,7 +334,9 @@ public class Main extends Activity {
               resetBatch();
               scan = false;
               epoch++;
-              say("已停止滚动");
+              if (activeSaves != null && !activeSaves.ids.isEmpty()) finishSaves(activeSaves);
+              else say("已停止滚动");
+              activeSaves = null;
             });
     fill(body, web);
     actions(
@@ -415,6 +419,7 @@ public class Main extends Activity {
 
             @Override
             public void onPageStarted(WebView w, String u, Bitmap icon) {
+              activeSaves = null;
               scan = false;
               epoch++;
               say("网页加载中…");
@@ -423,12 +428,78 @@ public class Main extends Activity {
             @Override
             public void onPageFinished(WebView w, String u) {
               if (batch) afterLoad(u);
-              else if (!scan) say("请确认已进入「已保存」或具体画板，再开始读取");
+              else if (!scan) say("进入自己的「已保存」后，点「无画板」或「读取画板」");
             }
           });
     }
     show(0);
     web.loadUrl(url);
+  }
+
+  static class SaveScan {
+    final String id;
+    final boolean filtered;
+    final Set<String> ids = new HashSet<>();
+
+    SaveScan(String owner, int mode) {
+      id = Saves.key(owner, mode != 0);
+      filtered = mode == 1;
+    }
+  }
+
+  SaveScan activeSaves;
+
+  void profileMenu() {
+    if (web == null || busy || batch || scan) {
+      toast("请先结束当前读取");
+      return;
+    }
+    String url = web.getUrl();
+    if (!trusted(url) || Saves.profile(url).isEmpty()) {
+      say("请先登录并进入自己的「已保存」或「所有 Pin 图」");
+      return;
+    }
+    new AlertDialog.Builder(this)
+        .setTitle("无需创建画板")
+        .setItems(
+            new String[] {"读取当前收藏页的全部 Pin（可能含已分类）", "仅提取「未整理的点子」栏目", "已经打开未整理专页，读取整页"},
+            (d, which) -> {
+              if (web == null || !url.equals(web.getUrl()) || scan || batch || busy) return;
+              startSaves(url, which);
+            })
+        .setNegativeButton("取消", null)
+        .show();
+  }
+
+  void startSaves(String url, int mode) {
+    String owner = Saves.profile(url);
+    if (owner.isEmpty()) return;
+    activeSaves = new SaveScan(owner, mode);
+    scan = true;
+    web.scrollTo(0, 0);
+    web.evaluateJavascript(
+        "(()=>{const r=document.querySelector('main,[role=main]');for(let"
+            + " e=r;e&&e!==document.body;e=e.parentElement)if(e.scrollTop)e.scrollTop=0;window.scrollTo(0,0)})()",
+        null);
+    int g = ++epoch;
+    SaveScan session = activeSaves;
+    say("正在读取当前页面，请保持网页打开。点击停止可预览已读图片");
+    h.postDelayed(() -> step(g, url, false, session.id, "", session.ids, 0), 900);
+  }
+
+  void finishSaves(SaveScan session) {
+    activeSaves = null;
+    scan = false;
+    if (session.ids.isEmpty()) {
+      say(
+          session.filtered
+              ? "没找到带标题的未整理栏目。请打开未整理专页，再点「无画板」选第三项。"
+              : "没有读到 Pin。请先点开「所有 Pin 图」或未整理专页，等图片出现后重试。");
+      return;
+    }
+    Saves.preview(session.id, session.ids);
+    say("已勾选本次读取的 " + session.ids.size() + " 张，核对后即可下载。旧记录默认未勾选。");
+    show(2);
   }
 
   void collect(boolean list) {
@@ -437,6 +508,11 @@ public class Main extends Activity {
       return;
     }
     String url = web.getUrl();
+    if (!list && Saves.landing(url)) {
+      profileMenu();
+      return;
+    }
+    activeSaves = null;
     String path = Uri.parse(url).getEncodedPath();
     String[] parts = path.split("/");
     if (!list
@@ -479,6 +555,7 @@ public class Main extends Activity {
 
   void step(int g, String url, boolean list, String id, String sec, Set<String> seen, int wait) {
     if (!scan || g != epoch || web == null) return;
+    SaveScan saves = activeSaves;
     if (!url.equals(web.getUrl())) {
       resetBatch();
       scan = false;
@@ -497,11 +574,18 @@ public class Main extends Activity {
               say("网页已变化或需要登录验证，已停止");
               return;
             }
-            JSONArray items = data.getJSONArray(list ? "boards" : "pins");
+            JSONArray items =
+                data.getJSONArray(
+                    list ? "boards" : saves != null && saves.filtered ? "loose" : "pins");
             int old = seen.size();
             for (int i = 0; i < items.length(); i++) {
               JSONArray a = items.getJSONArray(i);
               String key = a.getString(0);
+              if (saves != null) {
+                if (key.matches("[0-9]+") && Net.valid(a.getString(1)) && seen.add(key))
+                  Saves.put(id, key, a.getString(1), a.getString(2));
+                continue;
+              }
               if (!seen.add(key)) continue;
               if (list) board(key, a.getString(1), a.getString(2), -1);
               else pic(id, key, a.getString(1), a.getString(2), sec);
@@ -522,6 +606,15 @@ public class Main extends Activity {
             say("本次识别 " + seen.size() + (list ? " 个画板" : " 张图片") + " · 正在翻页…");
             if (idle >= 5 || data.optBoolean("end")) {
               scan = false;
+              if (saves != null) {
+                finishSaves(saves);
+                return;
+              }
+              if (list && seen.isEmpty() && !Saves.profile(url).isEmpty()) {
+                say("没有发现画板，可直接读取当前收藏页的 Pin");
+                profileMenu();
+                return;
+              }
               if (batch) {
                 if (seen.isEmpty() && pending.isEmpty()) {
                   resetBatch();
@@ -732,7 +825,7 @@ public class Main extends Activity {
             });
     LinearLayout l = scroll();
     int total = Integer.parseInt(one("SELECT count(*) FROM board"));
-    if (total == 0) l.addView(label("暂无画板。请从「连接」打开已保存页面读取画板，或连接官方 API。", 16));
+    if (total == 0) l.addView(label("没有画板也能下载。点「连接」，进入自己的收藏页面，再点「无画板」。", 16));
     for (String[] a :
         rows(
             "SELECT id,name,cover,total,sel,(SELECT count(*) FROM pic WHERE b=board.id) FROM board"
@@ -748,7 +841,7 @@ public class Main extends Activity {
           check(a[1], a[4], on -> sql("UPDATE board SET sel=? WHERE id=?", on ? 1 : 0, a[0])));
       center.addView(
           label(
-              (site ? "网页" : "API")
+              (Saves.local(a[0]) ? "本地分组 · " + a[0].split(":")[1] : site ? "网页" : "API")
                   + "  ·  已读 "
                   + a[5]
                   + " 张"

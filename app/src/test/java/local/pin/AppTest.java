@@ -12,6 +12,14 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public class AppTest {
+  @org.junit.After
+  public void closeTestStore() {
+    if (Store.db != null) {
+      Store.db.close();
+      Store.db = null;
+    }
+  }
+
   @Test
   public void opensScreensAndPersistsQueue() {
     try (ActivityController<Main> controller = Robolectric.buildActivity(Main.class).setup()) {
