@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://i.pinimg.com; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Pin Collector</title>
+<link rel="stylesheet" href="style.css">
+<header><b><i>↓</i> Pin Collector</b><small>桌面版　0.2 α</small></header>
+<nav><button id="connect">收藏</button><button id="preview">预览</button><button id="tasks">任务</button><button id="history">历史</button></nav>
+<div id="status" role="status">请在右侧登录 Pinterest，进入个人主页的「已保存」。</div>
+<main id="home">
+<div class="line"><button id="back">← 返回</button><button id="reload">刷新网页</button><button id="stop" disabled>停止读取</button></div>
+<section>
+<h2>没有画板？</h2>
+<p>打开「所有 Pin 图」，等图片出现后开始读取。</p>
+<select id="mode">
+<option value="all">个人收藏 · 整页所有 Pin</option>
+<option value="loose">仅提取「未整理的点子」栏目</option>
+<option value="dedicated">已进入未整理专页 · 读取整页</option>
+</select>
+<button class="primary full" id="saved">读取收藏</button>
+</section>
+<section>
+<h2>画板和分区</h2>
+<p>从「已保存」读取画板，或手动进入画板后收集本页。</p>
+<div class="line"><button id="boards">读取画板</button><button id="current">收集本页</button></div>
+<div id="boardTools" hidden>
+<div class="line"><button id="allBoards">全选</button><button id="noBoards">取消全选</button></div>
+<div id="boardList"></div>
+<button class="primary full" id="sync">同步所选画板</button>
+</div>
+</section>
+<p>读取时请勿切换网页。仅保存有权下载的图片，遇到验证请在网页上自行完成。</p>
+</main>
+<main hidden id="gallery">
+<div class="line"><h2 id="selection"></h2><button id="all">全选</button><button id="none">取消全选</button><button id="start" class="primary">下载所选图片</button></div>
+<p>可能包含推荐内容，请核对后下载。全选包含所有预览页。</p>
+<div id="grid"></div>
+<div class="line"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</main>
+<main hidden id="queue">
+<section><h2 id="count">暂无任务</h2><progress id="bar" max="1" value="0"></progress>
+<p id="detail"></p>
+<div class="line"><button id="pause">暂停</button><button id="resume" class="primary">继续</button><button id="retry">失败重试</button><button id="cancel">取消剩余</button></div></section>
+<div id="errors"></div>
+</main>
+<main hidden id="logs"><h2>最近 500 次保存记录</h2><button id="clear">清空记录</button><div id="log"></div></main>
+<footer><strong>保存目录</strong><p id="path"></p><div class="line"><button id="choose">更改目录</button><button id="open">打开文件夹</button></div></footer>
+<script src="app.js"></script></html>

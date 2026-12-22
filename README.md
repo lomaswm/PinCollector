@@ -1,5 +1,18 @@
 # Pin Collector
 
+将 Pinterest 收藏批量保存到本地。没有创建画板也可以读取「个人收藏」或「未整理的点子」。两个平台分别下载，独立运行。
+
+| 平台 | 0.2.0 Alpha 下载 | 使用说明 | 源码 |
+| --- | --- | --- | --- |
+| Windows 10 / 11 电脑 · x64 | [下载 ZIP](desktop/releases/v0.2.0-alpha/PinCollector-Windows-x64.zip?raw=true) | [完整解压后运行 PinCollector.exe](desktop/README.md) | [桌面项目](desktop/) |
+| Android 手机 / 平板 · 10 及以上 | [下载 APK](releases/v0.2.0-alpha/PinCollector.apk?raw=true) | [手机安装与使用](Guide.md) | [安卓模块](app/) |
+
+## Windows
+
+桌面预览版使用系统 WebView2，在右侧登录 Pinterest，左侧读取收藏，预览后按画板或分区保存。默认目录为「图片」下的 Pinterest 文件夹，可自行更改。已通过交叉编译及离线测试，尚待 Windows 真机验证。查看 [校验值](desktop/releases/v0.2.0-alpha/SHA256SUMS) 和 [测试范围](desktop/README.md#源码与验证)。
+
+## Android
+
 Android 上的 Pinterest 收藏图片批量下载工具。直接读取个人收藏，或选择一个或多个收藏画板，预览并勾选图片，将图片按画板和分区保存到系统相册、下载目录或自选文件夹。简体中文界面，无需 Root 或电脑。
 
 **0.2.0-alpha 测试版** · Android 10 及以上 · 目标 Android 15
