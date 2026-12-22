@@ -1,0 +1,4 @@
+PASS URL, filename, image choice, synthetic pagination, repeated cursor, redirects and HTTP errors
+PASS simulated pause, 206 resume, ETag mismatch, 200 restart, short body and rate limit
+PASS synthetic DOM: board, pin IDs, srcset, recommendations, password, foreign origin
+PASS SQLite: duplicate inputs, board selection, individual exclusion, incremental skip, retry, cancellation and different destinations

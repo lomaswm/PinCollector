@@ -1,0 +1,50 @@
+upload/base.apk 761eb436b06c8abbfd9455f95b309815502f537f092af0b80b82c327aaadf4ee 5820 res/ 5512 arsc 4423032
+assets/audience_network/classes.dex 32685 3605 []
+[]
+classes.dex 43506 5274 ['Lcom/pinterest/api/model/deserializer/BoardSectionDeserializer;', 'Lcom/pinterest/api/model/deserializer/PinDeserializer;', 'Lcom/pinterest/legacy/feeds/BoardFeed;', 'Lcom/pinterest/legacy/feeds/BoardSectionFeed;', 'Lcom/pinterest/legacy/feeds/PinFeed;']
+['LOGIN', 'access_token', 'board_section_id', 'boards/{boardId}/automagical/pins/', 'boards/{boardId}/pins/', 'bookmark', 'image_signature', 'images', 'originals', 'page_size', 'pin_count', 'refresh_token', 'section_count']
+candidate originals ['Lo23;->f']
+classes2.dex 68226 10756 []
+['LOGIN', 'bookmark', 'images', 'page_size']
+classes3.dex 65420 10044 []
+['LOGIN', 'access_token', 'board_section_id', 'bookmark', 'download_image', 'image_signature', 'images', 'login', 'oauth', 'originals', 'page_size', 'pin_count', 'refresh_token']
+candidate download_image ['Lm60;->l']
+candidate originals ['Lwxx;->j']
+classes4.dex 65073 12843 []
+['BOARD_SECTION_ID', 'DOWNLOAD_IMAGE', 'IMAGE_SIGNATURE', 'LOGIN', 'access_token', 'board_section_id', 'boards/{boardId}/pins/', 'bookmark', 'image_signature', 'images', 'login', 'originals', 'page_size', 'pin_count', 'section_count']
+candidate originals ['La79;->b', 'Laea0$b;->read', 'Laea0$b;->write', 'Liy2;->C']
+candidate pin_count ['Lcom/pinterest/api/model/deserializer/MixedModelDeserializer;->f']
+classes5.dex 62380 11965 []
+['BOARD_SECTION_ID', 'BOOKMARK', 'IMAGE_SIGNATURE', 'Login', 'board_section_id', 'bookmark', 'download_image', 'image_signature', 'images', 'login', 'page_size', 'pin_count']
+candidate board_section_id ['Lcom/pinterest/feature/ideaPinCreation/worker/LogRawIPDWorker;->o']
+candidate bookmark ['Lcom/pinterest/framework/multisection/datasource/pagedlist/RetrofitPagedRemoteRequest;->deserializePinterestJsonArrayWithBookmark']
+candidate image_signature ['Lcom/pinterest/feature/ideaPinCreation/worker/CreateStoryPinWorker;->o', 'Lcom/pinterest/feature/ideaPinCreation/worker/UploadIdeaPinImageMediaWorker;->w', 'Lcom/pinterest/feature/pin/closeup/presenter/OrganicPinCloseupPresenter;->getCommerceAuxData', 'Lcom/pinterest/feature/pin/closeup/presenter/PromotedPinCloseupPresenter;->getCommerceAuxData']
+classes6.dex 32560 5646 []
+['LOGIN', 'REFRESH_TOKEN', 'access_token', 'bookmark', 'image_signature', 'login', 'oauth', 'page_size']
+classes7.dex 55359 20443 []
+['REFRESH_TOKEN', 'board_section_id', 'bookmark', 'download_image', 'image_signature', 'images', 'orig', 'originals', 'page_size', 'pin_count']
+candidate originals ['Ljb4;->invoke', 'Lmqn;-><clinit>', 'Lolr;-><clinit>', 'Lvi90;->d']
+classes8.dex 12079 2038 []
+[]
+classes9.dex 10 1 []
+[]
+upload/split_config.arm64_v8a.apk 6214006c44fbe01ae7bd9eb97375310e8ad38d1b11faddd6ab59f11356425847 19 res/ 0 arsc 0
+lib/arm64-v8a/libandroidx.graphics.path.so 183
+lib/arm64-v8a/libbugsnag-ndk.so 183
+lib/arm64-v8a/libbugsnag-plugin-android-anr.so 183
+lib/arm64-v8a/libbugsnag-root-detection.so 183
+lib/arm64-v8a/libc++_shared.so 183
+lib/arm64-v8a/libcronet.143.0.7445.0.so 183
+lib/arm64-v8a/libdatastore_shared_counter.so 183
+lib/arm64-v8a/libdav1dJNI.so 183
+lib/arm64-v8a/libimage_processing_util_jni.so 183
+lib/arm64-v8a/libquikklycore-jni.so 183
+lib/arm64-v8a/libquikklycore.so 183
+lib/arm64-v8a/librive-android.so 183
+lib/arm64-v8a/libsurface_util_jni.so 183
+lib/arm64-v8a/libx_media_handler.so 183
+lib/arm64-v8a/libxr_imgproc.so 183
+lib/arm64-v8a/libxrenderer.so 183
+lib/arm64-v8a/libzune_jpeg-3d338dcdf2130149.so 183
+upload/split_config.xxhdpi.apk dfe9f19349fda3f87ca6803ee2208b904030765d618eec62b856b00783242cd0 115 res/ 112 arsc 69400
+upload/split_config.zh.apk a7a6f54bc1864db8b52634d39d7cde6c66af6d679b3c3d86e3ad62de18b431ef 3 res/ 0 arsc 980796
